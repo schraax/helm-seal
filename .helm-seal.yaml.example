@@ -1,0 +1,49 @@
+# Example configuration for helm-seal.
+# Place as .helm-seal.yaml (or .helm-seal.yml) in your chart/repo directory,
+# or pass explicitly with `helm seal -c /path/to/config.yaml values.yaml`.
+
+kubeseal:
+  # Path to kubeseal executable (default: "kubeseal")
+  binary: kubeseal
+  # Offline public certificate path or URL (optional; if omitted, kubeseal fetches from cluster)
+  cert: ""
+  # SealedSecret scope: strict | namespace-wide | cluster-wide
+  scope: namespace-wide
+  # Target namespace (if omitted, defaults to HELM_NAMESPACE / Release.Namespace)
+  namespace: ""
+  # Target SealedSecret name (required when scope is "strict")
+  name: ""
+  # Sealed Secrets controller settings (optional)
+  controllerName: ""
+  controllerNamespace: ""
+  # Kubernetes context / kubeconfig overrides (optional; inherits HELM_KUBECONTEXT / HELM_KUBECONFIG)
+  context: ""
+  kubeconfig: ""
+  # Extra raw flags passed directly to kubeseal
+  extraArgs: []
+  # Disable caching the cluster cert once via `kubeseal --fetch-cert`
+  noCertCache: false
+
+# Whether to also encrypt empty string values ("") (default: false)
+sealEmpty: false
+
+# YAML output indentation in spaces (0 = auto-detect from input, default 2)
+indent: 0
+
+# Matching rules (if omitted, built-in defaults are used):
+#   - keyPattern: '(?i).*(sealed|encrypted)$' with sequenceSkipKeys: ["name"]
+#   - keyPattern: '(?i).*secretfiles$'       with sequenceSkipKeys: ["name"]
+rules:
+  - keyPattern: '(?i).*(sealed|encrypted)$'
+    sequenceSkipKeys:
+      - name
+  - keyPattern: '(?i).*secretfiles$'
+    sequenceSkipKeys:
+      - name
+  # Example path-specific rule:
+  # - pathPattern: '^deployment\.custom\.credentials$'
+  #   includeKeys:
+  #     - password
+  #     - apiToken
+  #   skipKeys:
+  #     - username

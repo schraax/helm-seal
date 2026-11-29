@@ -1,0 +1,12 @@
+name: "seal"
+version: "0.1.0"
+usage: "Seal sensitive values in Helm values files using kubeseal"
+description: |-
+  Encrypts string values in Helm values files matching configurable key/path
+  rules (defaults: *Sealed, *Encrypted, *secretFiles) via kubeseal --raw,
+  editing files in-place while preserving YAML comments and formatting.
+ignoreFlags: true
+command: "$HELM_PLUGIN_DIR/bin/helm-seal"
+hooks:
+  install: "cd $HELM_PLUGIN_DIR && ./scripts/install.sh"
+  update: "cd $HELM_PLUGIN_DIR && ./scripts/install.sh"

@@ -1,0 +1,4 @@
+/bin/
+*.tmp
+.helm-seal.yaml
+.helm-seal.yml
