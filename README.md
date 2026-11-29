@@ -62,6 +62,12 @@ Or build manually:
 make build
 ```
 
+Release artifacts (pushed `v*` tags) are built by GitHub Actions and carry build provenance attestations. Verify a downloaded artifact:
+
+```bash
+gh attestation verify helm-seal_<version>_linux_amd64.tar.gz --repo schraax/helm-seal
+```
+
 Verify installation:
 
 ```bash
